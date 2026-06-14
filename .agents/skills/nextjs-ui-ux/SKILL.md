@@ -15,7 +15,8 @@ If implementation details depend on current Next.js, React, Tailwind, shadcn/ui,
 
 ## Request Routing
 
-- New Next.js screen or UI implementation: read `knowledge/nextjs-ux-architecture.md`, `knowledge/design-system.md`, the matching `knowledge/ui-patterns/*` file, and `knowledge/accessibility-wcag-apg.md`.
+- Project kickoff, whole-experience mapping, user flow / user journey / task flow, or defining the user outcome a flow should deliver: read `knowledge/user-flow-and-outcomes.md` and `knowledge/templates/user-flow-outcome-template.md`. Define the outcome (JTBD, before→after, measurable success criteria) before drawing, render flows as Mermaid `flowchart`, then surface friction. **At project kickoff, start here before designing individual screens.**
+- New Next.js screen or UI implementation: first fix the outcome and flow via `knowledge/user-flow-and-outcomes.md`, then read `knowledge/nextjs-ux-architecture.md`, `knowledge/design-system.md`, the matching `knowledge/ui-patterns/*` file, and `knowledge/accessibility-wcag-apg.md`.
 - Existing UI/UX audit: read `knowledge/review-checklists/ui-ux-audit.md`, `knowledge/heuristic-evaluation.md`, `knowledge/accessibility-wcag-apg.md`, and `knowledge/core-web-vitals.md`.
 - PR or implementation review: read `knowledge/review-checklists/implementation-review.md`, `knowledge/nextjs-ux-architecture.md`, and `knowledge/testing-and-measurement.md`.
 - Forms, validation, pending state, autosave, or destructive actions: read `knowledge/interaction-and-forms.md`, `knowledge/ui-patterns/forms-and-validation.md`, and `knowledge/accessibility-wcag-apg.md`.

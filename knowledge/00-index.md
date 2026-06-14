@@ -6,6 +6,7 @@
 
 ## 読み方の原則
 
+- **プロジェクト立ち上げ時は、まず `user-flow-and-outcomes.md` を積極的に使う。** 新規プロダクト・画面群・機能・オンボーディング・認証・購入・申請を設計し始める前に、ユーザーが得る成果（outcome）を定義し、ユーザーフロー図で課題を洗ってから、個別画面の実装・design system 適用に降りる。
 - 依頼を受けたら、まず該当する domain file を読む。レビュー依頼なら checklist も読む。
 - Next.js / React / library API は変化しやすい。実装前に公式 docs を再確認し、knowledge の日付を過信しない。
 - 出典がある判断を優先し、好みだけで UI を変えない。
@@ -14,6 +15,7 @@
 
 ## Core knowledge
 
+- `user-flow-and-outcomes.md`: ユーザーが得る成果（outcome / JTBD）を起点に、User Journey / User Flow / Task Flow を使い分け、Mermaid でフロー図を描き、friction を発見して改善に変える手順。**プロジェクト立ち上げ時の起点。**
 - `nextjs-ux-architecture.md`: App Router、Server/Client Components、streaming、loading/error/not-found、cache、PPR、image/font、navigation latency。
 - `core-web-vitals.md`: LCP / INP / CLS、field vs lab、RUM、Next.js の image/script/cache/bundle 改善、performance budget。
 - `accessibility-wcag-apg.md`: WCAG 2.2、WAI-ARIA APG、native HTML-first、focus、keyboard、accessible name、forms、dialogs、reduced motion。
@@ -40,7 +42,8 @@
 
 ## 依頼タイプ別の参照先
 
-- 新規 Next.js 画面を作る: `nextjs-ux-architecture.md`, `design-system.md`, 対応する `ui-patterns/*`, `accessibility-wcag-apg.md`
+- プロジェクト立ち上げ / 体験全体の整理 / ユーザーフロー設計・改善: `user-flow-and-outcomes.md`, `templates/user-flow-outcome-template.md`, `research-beliefs.md`, 対応する `ui-patterns/*`
+- 新規 Next.js 画面を作る: `user-flow-and-outcomes.md`（アウトカムとフローを先に固定）, `nextjs-ux-architecture.md`, `design-system.md`, 対応する `ui-patterns/*`, `accessibility-wcag-apg.md`
 - 既存画面の UI/UX レビュー: `review-checklists/ui-ux-audit.md`, `heuristic-evaluation.md`, `accessibility-wcag-apg.md`, `core-web-vitals.md`
 - PR / 実装レビュー: `review-checklists/implementation-review.md`, `nextjs-ux-architecture.md`, `testing-and-measurement.md`
 - フォーム改善: `interaction-and-forms.md`, `ui-patterns/forms-and-validation.md`, `accessibility-wcag-apg.md`
