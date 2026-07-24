@@ -89,6 +89,7 @@ Next.js App Router では、design system も Server Components を基本にす�
 - variant は `class-variance-authority` などで `variant`、`size`、`density`、`tone` を型付き union にする。`primary destructive compact loading iconOnly` の boolean 爆発を避ける。
 - conditional class は `cn()` に寄せる。template literal の複雑な三項演算子が増えたら variant 設計に戻す。
 - shadcn/ui 方針では、spacing は `gap-*` を優先し、同じ幅高は `size-*`、長文省略は `truncate` を使う。raw `space-x-*`/`space-y-*` や icon の個別 sizing override は component contract を壊しやすい。
+- `cn()`（`clsx` + `tailwind-merge`）は variant 単位でグループ化して重複排除する。component 側のベースクラスに `sm:max-w-sm` のような **variant 付き** utility があるとき、呼び出し側で無印の `max-w-[...]` を渡しても打ち消せない（variant なし/ありは別グループ扱いのため）。CSS の source 順で variant 側が勝ち、`sm` 以上の viewport でだけ意図と逆の幅になる回帰を生む。ベースの utility と同じ variant 接頭辞を付けて override する（例: `DialogContent`/`SheetContent` のデフォルトが `sm:max-w-sm` なら、上書きは `sm:max-w-2xl` のように `sm:` を付ける。無印 `max-w-2xl` だけでは効かない）。疑わしいときは `twMerge(base, override)` を実際に評価して結果を確認する。
 
 ### shadcn/ui and Radix primitives
 
